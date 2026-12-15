@@ -1,0 +1,1 @@
+Interfaz ultraligera en Bash + Yad para convertir tu Android en un Escritorio Virtual o espejo fluido en Linux de bajos recursos (scrcpy) | Ultralight Bash + Yad GUI to turn your Android phone into a Virtual Desktop or low-resource smooth mirror on Linux (powered by scrcpy)
