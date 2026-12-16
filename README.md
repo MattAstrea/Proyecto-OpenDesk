@@ -53,3 +53,13 @@ Conecta tu smartphone Android mediante cable USB y ejecuta:
 ```bash
 ./opendesk.sh
 ```
+
+---
+
+## Apoya el proyecto / Support the Project
+
+**Español:** Si **Proyecto OpenDesk** te ayudó a darle nueva vida a tu laptop de bajos recursos y quieres apoyar el desarrollo de futuras versiones, puedes contribuir sin comisiones a través de **Binance Pay**:
+
+**English:** If **Proyecto OpenDesk** helped give new life to your low-spec laptop and you want to support future releases, you can contribute fee-free via **Binance Pay**:
+
+* **Binance Pay ID (UID):** 1056771332
