@@ -40,7 +40,7 @@
 Clona el repositorio, otorga permisos de ejecución y corre el instalador automático:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/MattAstrea/Proyecto-OpenDesk.git
 cd Proyecto-OpenDesk
 chmod +x install.sh opendesk.sh
 ./install.sh
