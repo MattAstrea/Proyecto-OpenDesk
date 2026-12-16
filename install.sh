@@ -6,31 +6,31 @@ echo "   Instalador de Proyecto OpenDesk Alfa 0.1       "
 echo "=================================================="
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOURCE_SCRIPT="$SCRIPT_DIR/opendesk.sh"
+APP_SHARE="$HOME/.local/share/opendesk"
 INSTALL_DIR="$HOME/.local/bin"
-TARGET_SCRIPT="$INSTALL_DIR/opendesk"
+TARGET_BIN="$INSTALL_DIR/opendesk"
 
-if [ ! -f "$SOURCE_SCRIPT" ]; then
-    echo "Error: No se encontró opendesk.sh en la misma carpeta que este instalador."
+if [ ! -f "$SCRIPT_DIR/opendesk.py" ] || [ ! -d "$SCRIPT_DIR/lang" ]; then
+    echo "Error: No se encontró opendesk.py o la carpeta lang/ en $SCRIPT_DIR."
     exit 1
 fi
 
-echo "[1/4] Verificando dependencias del sistema..."
-FALTANTES=()
-for cmd in yad adb; do
-    command -v "$cmd" >/dev/null 2>&1 || FALTANTES+=("$cmd")
-done
+echo "[1/4] Verificando dependencias del sistema (Python 3 + Tkinter + ADB)..."
+FALTA_TK=false
+python3 -c "import tkinter" >/dev/null 2>&1 || FALTA_TK=true
+FALTA_ADB=false
+command -v adb >/dev/null 2>&1 || FALTA_ADB=true
 
-if [ ${#FALTANTES[@]} -gt 0 ]; then
-    echo "Faltan paquetes necesarios: ${FALTANTES[*]}"
+if [ "$FALTA_TK" = true ] || [ "$FALTA_ADB" = true ]; then
+    echo "Instalando paquetes necesarios..."
     if command -v apt-get >/dev/null 2>&1; then
-        sudo apt-get update && sudo apt-get install -y yad adb xdg-user-dirs
+        sudo apt-get update && sudo apt-get install -y python3 python3-tk adb xdg-user-dirs
     elif command -v pacman >/dev/null 2>&1; then
-        sudo pacman -Sy --noconfirm yad android-tools xdg-user-dirs
+        sudo pacman -Sy --noconfirm python tk android-tools xdg-user-dirs
     elif command -v dnf >/dev/null 2>&1; then
-        sudo dnf install -y yad android-tools xdg-user-dirs
+        sudo dnf install -y python3 python3-tkinter android-tools xdg-user-dirs
     else
-        echo "Por favor instala manualmente: yad, adb y scrcpy (v3.0+)."
+        echo "Por favor instala manualmente: python3, python3-tk, adb y scrcpy (v3.0+)."
         exit 1
     fi
 fi
@@ -44,10 +44,18 @@ else
     echo "Detectado: $VER"
 fi
 
-echo "[3/4] Instalando Proyecto OpenDesk en $INSTALL_DIR..."
-mkdir -p "$INSTALL_DIR"
-cp "$SOURCE_SCRIPT" "$TARGET_SCRIPT"
-chmod +x "$TARGET_SCRIPT"
+echo "[3/4] Instalando Proyecto OpenDesk en $APP_SHARE..."
+rm -rf "$APP_SHARE"
+mkdir -p "$APP_SHARE" "$INSTALL_DIR"
+cp "$SCRIPT_DIR/opendesk.py" "$APP_SHARE/opendesk.py"
+cp -r "$SCRIPT_DIR/lang" "$APP_SHARE/lang"
+chmod +x "$APP_SHARE/opendesk.py"
+
+cat << RUNNER > "$TARGET_BIN"
+#!/bin/bash
+exec python3 "$APP_SHARE/opendesk.py" "\$@"
+RUNNER
+chmod +x "$TARGET_BIN"
 
 if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
@@ -61,7 +69,7 @@ Version=1.0
 Type=Application
 Name=Proyecto OpenDesk
 Comment=Modo Escritorio y Espejo Fluido para Android (basado en scrcpy)
-Exec=$TARGET_SCRIPT
+Exec=$TARGET_BIN
 Icon=computer
 Terminal=false
 Categories=Utility;System;

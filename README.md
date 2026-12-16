@@ -1,8 +1,8 @@
 # Proyecto OpenDesk (Alfa 0.1)
 
-**Español:** Interfaz gráfica ultraligera en **Bash + Yad** para convertir tu teléfono Android en un **Escritorio Virtual** o espejo fluido en distribuciones Linux de bajos recursos (impulsado por `scrcpy`).
+**Español:** Interfaz gráfica ultraligera en **Python 3 + Tkinter** para convertir tu teléfono Android en un **Escritorio Virtual** o espejo fluido en distribuciones Linux de bajos recursos (impulsado por `scrcpy`).
 
-**English:** Ultralight **Bash + Yad** GUI to turn your Android phone into a **Virtual Desktop** or low-resource smooth mirror on Linux (powered by `scrcpy`).
+**English:** Ultralight **Python 3 + Tkinter** GUI to turn your Android phone into a **Virtual Desktop** or low-resource smooth mirror on Linux (powered by `scrcpy`).
 
 ---
 
@@ -42,7 +42,7 @@ Clona el repositorio, otorga permisos de ejecución y corre el instalador autom�
 ```bash
 git clone https://github.com/MattAstrea/Proyecto-OpenDesk.git
 cd Proyecto-OpenDesk
-chmod +x install.sh opendesk.sh
+chmod +x install.sh opendesk.py
 ./install.sh
 ```
 
@@ -51,7 +51,7 @@ chmod +x install.sh opendesk.sh
 Conecta tu smartphone Android mediante cable USB y ejecuta:
 
 ```bash
-./opendesk.sh
+python3 opendesk.py
 ```
 
 ---
