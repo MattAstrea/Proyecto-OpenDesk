@@ -20,7 +20,7 @@
 ---
 
 ## Características principales / Key Features
-* **Consumo mínimo de RAM:** Diseñado y probado en hardware real de bajos recursos (Canaima Letras Rojas con 2 GB de RAM y **Loc-OS Linux 32-bit**).
+* **Consumo mínimo de RAM:** Diseñado y probado en hardware real de bajos recursos (Canaima Educativa EF10MI2 (conocida popularmente como "Letras Rojas", 2 GB de RAM) y **Loc-OS Linux 32-bit**).
 * **Detección automática por ADB:** Verifica en tiempo real si el dispositivo Android está conectado y autorizado antes de lanzar la sesión.
 * **Pantalla virtual dedicada (`--new-display`):** Crea un entorno de escritorio independiente sin afectar la pantalla física del teléfono (manteniéndola apagada para ahorrar batería y temperatura).
 * **Renderizado optimizado:** Usa OpenGL ES 2 (`opengles2`) y control de ratón físico mediante UHID (`--mouse=uhid`) para máxima fluidez.
