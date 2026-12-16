@@ -69,3 +69,9 @@ chmod +x install.sh opendesk.py
 ```
 
 Una vez instalado, ejecútalo desde tu menú de aplicaciones (**Proyecto OpenDesk**), desde el acceso directo del escritorio o escribiendo `opendesk` en la terminal.
+
+---
+
+## Créditos y Reconocimientos / Credits & Acknowledgments
+* **Proyecto OpenDesk** es una interfaz independiente de código abierto desarrollada por [MattAstrea](https://github.com).
+* Impulsado por **[scrcpy](https://github.com)**, creado y mantenido por **Romain Vimont ([rom1v](https://github.com)) / Genymobile** bajo licencia Apache 2.0.
