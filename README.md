@@ -1,4 +1,4 @@
-# Proyecto OpenDesk (Alfa 0.1)
+# Proyecto OpenDesk (Alfa v1.0)
 
 **Español:** Interfaz gráfica ultraligera en **Python 3 + Tkinter** para convertir tu teléfono Android en un **Escritorio Virtual** o espejo fluido en distribuciones Linux de bajos recursos (impulsado por `scrcpy`).
 
@@ -6,31 +6,53 @@
 
 ---
 
+## Novedades en Alfa v1.0 / What's New in Alfa v1.0
+* **Interfaz nativa en Python 3 + Tkinter (`460x290 px`):** Compacta y optimizada para pantallas netbook (`1024x600`), eliminando la dependencia de `yad`.
+* **Temas Oscuro y Claro en vivo:** Cambio instantáneo con indicadores visuales verdes (`✓`) y soporte multi-idioma (`Español`, `English`, `Français`, `Русский`, `Italiano`).
+* **Catálogo de apps + detector en vivo (`?`):** Lanza apps directamente en el Escritorio Virtual o detecta el paquete de la app abierta en tu teléfono con un clic.
+* **Modo Wi-Fi (ADB TCP/IP) y retorno a USB:** Conecta y desconecta el modo inalámbrico desde la misma barra de estado.
+* **Motor asíncrono de 0% CPU en reposo:** Monitoreo instantáneo mediante `adb track-devices` con `select`, cola *thread-safe* para Tkinter, escritura atómica de configuración (`~/.opendesk.conf`) y recuperación automática ante cortes de energía.
+
+---
+
 ## Capturas / Screenshots
 
-### 1. Sin dispositivo conectado / No device connected
-![Sin conexión](assets/sin-conexion.png)
+### 1. Interfaz Principal: Tema Oscuro y Tema Claro / Main UI: Dark & Light Themes
 
-### 2. Dispositivo detectado por USB / USB device detected
-![Conectado](assets/conectado.png)
+| Tema Oscuro / Dark Theme | Tema Claro / Light Theme |
+| :---: | :---: |
+| ![Modo Oscuro](assets/modo-oscuro.png) | ![Modo Claro](assets/modo-claro.png) |
 
-### 3. Modo Escritorio Virtual activo / Virtual Desktop mode active
-![Escritorio Virtual](assets/escritorio-virtual.png)
+### 2. Escritorio Virtual y Cloud Gaming / Virtual Desktop & Cloud Gaming
+
+| Escritorio Virtual / Virtual Desktop | GeForce NOW / OpenNOW |
+| :---: | :---: |
+| ![Escritorio Virtual](assets/escritorio-virtual.png) | ![GeForce NOW](assets/geforce-now.png) |
+
+### 3. Emulación y Multimedia / Emulation & Media
+
+| PPSSPP (Gran Turismo) en Escritorio Virtual | Modo Espejo Horizontal (PPSSPP) |
+| :---: | :---: |
+| ![Gran Turismo PSP](assets/gran-turismo-psp.png) | ![Modo Espejo PSP](assets/espejo-psp.png) |
+
+| YouTube en Escritorio Virtual | VLC Media Player en Escritorio Virtual |
+| :---: | :---: |
+| ![YouTube](assets/youtube.png) | ![VLC](assets/vlc.png) |
 
 ---
 
 ## Características principales / Key Features
-* **Consumo mínimo de RAM:** Diseñado y probado en hardware real de bajos recursos (Canaima Educativa EF10MI2 (conocida popularmente como "Letras Rojas", 2 GB de RAM) y **Loc-OS Linux 32-bit**).
-* **Detección automática por ADB:** Verifica en tiempo real si el dispositivo Android está conectado y autorizado antes de lanzar la sesión.
-* **Pantalla virtual dedicada (`--new-display`):** Crea un entorno de escritorio independiente sin afectar la pantalla física del teléfono (manteniéndola apagada para ahorrar batería y temperatura).
-* **Renderizado optimizado:** Usa OpenGL ES 2 (`opengles2`) y control de ratón físico mediante UHID (`--mouse=uhid`) para máxima fluidez.
+* **Consumo mínimo de RAM:** Diseñado y probado en hardware real de bajos recursos (Canaima Educativa EF10MI2 *"Letras Rojas"*, 2 GB de RAM, y **Loc-OS Linux 32-bit**).
+* **Detección instantánea por ADB (`track-devices`):** Detecta conexión USB o Wi-Fi en tiempo real sin consumir ciclos de CPU en espera.
+* **Pantalla virtual dedicada (`--new-display`):** Crea un entorno de escritorio independiente sin encender la pantalla física del teléfono (ahorrando batería y temperatura).
+* **Renderizado y entrada optimizados:** Usa OpenGL ES 2 (`--render-driver=opengles2`), desactiva mipmaps (`--no-mipmaps`) y controla el ratón físico mediante UHID (`--mouse=uhid`).
 
 ---
 
 ## Requisitos / Requirements
 * Distribución Linux ligera (probado en Loc-OS 32-bit / Debian / AntiX).
-* `scrcpy` (v3.0 o superior) y `adb` instalados en el sistema.
-* `yad` (Yet Another Dialog) para la interfaz gráfica.
+* `python3` y `python3-tk` (Tkinter).
+* `scrcpy` (v3.0+ recomendado para Escritorio Virtual; compatible con v2.x y v1.x en Modo Espejo) y `adb`.
 * Smartphone Android con **Depuración USB** activada.
 
 ---
@@ -40,26 +62,10 @@
 Clona el repositorio, otorga permisos de ejecución y corre el instalador automático:
 
 ```bash
-git clone https://github.com/MattAstrea/Proyecto-OpenDesk.git
+git clone https://github.com
 cd Proyecto-OpenDesk
 chmod +x install.sh opendesk.py
 ./install.sh
 ```
 
-## Uso / Usage
-
-Conecta tu smartphone Android mediante cable USB y ejecuta:
-
-```bash
-python3 opendesk.py
-```
-
----
-
-## Apoya el proyecto / Support the Project
-
-**Español:** Si **Proyecto OpenDesk** te ayudó a darle nueva vida a tu laptop de bajos recursos y quieres apoyar el desarrollo de futuras versiones, puedes contribuir sin comisiones a través de **Binance Pay**:
-
-**English:** If **Proyecto OpenDesk** helped give new life to your low-spec laptop and you want to support future releases, you can contribute fee-free via **Binance Pay**:
-
-* **Binance Pay ID (UID):** 1056771332
+Una vez instalado, ejecútalo desde tu menú de aplicaciones (**Proyecto OpenDesk**), desde el acceso directo del escritorio o escribiendo `opendesk` en la terminal.

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 echo "=================================================="
-echo "   Instalador de Proyecto OpenDesk Alfa 0.1       "
+echo "   Instalador de Proyecto OpenDesk Alfa v1.0       "
 echo "=================================================="
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
