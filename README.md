@@ -62,7 +62,8 @@
 Clona el repositorio, otorga permisos de ejecución y corre el instalador automático:
 
 ```bash
-git clone https://github.com
+git clone
+https://github.com/MattAstrea/Proyecto-OpenDesk
 cd Proyecto-OpenDesk
 chmod +x install.sh opendesk.py
 ./install.sh
@@ -73,16 +74,14 @@ Una vez instalado, ejecútalo desde tu menú de aplicaciones (**Proyecto OpenDes
 ---
 
 ## Créditos y Reconocimientos / Credits & Acknowledgments
-* **Proyecto OpenDesk** es una interfaz independiente de código abierto desarrollada por [MattAstrea](https://github.com).
-* Impulsado por **[scrcpy](https://github.com)**, creado y mantenido por **Romain Vimont ([rom1v](https://github.com)) / Genymobile** bajo licencia Apache 2.0.
+* **Proyecto OpenDesk** es una interfaz independiente de código abierto desarrollada por [MattAstrea](https://github.com/MattAstrea/Proyecto-OpenDesk).
+* Impulsado por **[scrcpy](https://github.com/genymobile/scrcpy)**, creado y mantenido por **Romain Vimont ([rom1v](https://github.com/rom1v)) / Genymobile** bajo licencia Apache 2.0.
 
 ---
 
 ## Apoya el Proyecto / Support the Project
 
 **Español:** Si **Proyecto OpenDesk** te resulta útil y deseas apoyar su desarrollo continuo o contribuir para adquirir mejores equipos de prueba y hardware, puedes realizar un aporte voluntario a través de **Binance Pay**:
-
-* **Binance Pay ID:** `1056771332`
 
 **English:** If you find **Proyecto OpenDesk** useful and would like to support ongoing development or help fund better testing hardware, voluntary contributions are welcome via **Binance Pay**:
 
