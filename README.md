@@ -1,28 +1,31 @@
-# Proyecto OpenDesk (Alfa v1.0)
+# Proyecto OpenDesk (Alpha-v0.3)
 
-**Español:** Interfaz gráfica ultraligera en **Python 3 + Tkinter** para convertir tu teléfono Android en un **Escritorio Virtual** o espejo fluido en distribuciones Linux de bajos recursos (impulsado por `scrcpy`).
+**Español:** Interfaz gráfica ultraligera en **Python 3 + Tkinter** para convertir tu teléfono Android en un **Escritorio Virtual** o espejo fluido en distribuciones Linux de bajos recursos y Termux + Termux-X11 (impulsado por `scrcpy`).
 
-**English:** Ultralight **Python 3 + Tkinter** GUI to turn your Android phone into a **Virtual Desktop** or low-resource smooth mirror on Linux (powered by `scrcpy`).
+**English:** Ultralight **Python 3 + Tkinter** GUI to turn your Android phone into a **Virtual Desktop** or low-resource smooth mirror on Linux and Termux + Termux-X11 (powered by `scrcpy`).
 
 ---
 
-## Novedades en Alfa v1.0 / What's New in Alfa v1.0
-* **Interfaz nativa en Python 3 + Tkinter (`460x290 px`):** Compacta y optimizada para pantallas netbook (`1024x600`), eliminando la dependencia de `yad`.
-* **Temas Oscuro y Claro en vivo:** Cambio instantáneo con indicadores visuales verdes (`✓`) y soporte multi-idioma (`Español`, `English`, `Français`, `Русский`, `Italiano`).
-* **Catálogo de apps + detector en vivo (`?`):** Lanza apps directamente en el Escritorio Virtual o detecta el paquete de la app abierta en tu teléfono con un clic.
-* **Modo Wi-Fi (ADB TCP/IP) y retorno a USB:** Conecta y desconecta el modo inalámbrico desde la misma barra de estado.
-* **Motor asíncrono de 0% CPU en reposo:** Monitoreo instantáneo mediante `adb track-devices` con `select`, cola *thread-safe* para Tkinter, escritura atómica de configuración (`~/.opendesk.conf`) y recuperación automática ante cortes de energía.
+## Novedades en Alpha-v0.3 / What's New in Alpha-v0.3
+* **Perfiles inteligentes + Modo Personalizado (`custom`):** Detección automática del hardware y capa Android (MIUI/HyperOS, OneUI, ColorOS, XOS/HiOS, Android Go y TV Box) con persistencia real del perfil manual sin sobrescrituras.
+* **Diagnóstico visual de requisitos:** Verificación en tiempo real de *Forzar modo escritorio*, *Ventanas libres* y *Actividades redimensionables* con consejos específicos por fabricante.
+* **ADB inalámbrico mejorado (`adb pair` + Wi-Fi):** Soporte directo de formato `IP:Puerto`, validación estricta de octetos IPv4 (`0..255`), cambio rápido USB ↔ Wi-Fi y aviso si `adb < 30.0`.
+* **Multi-idioma completo (5 idiomas) + Temas en vivo:** Interfaz compacta (`480x350 px`) traducida al 100 % en `Español`, `English`, `Français`, `Русский` e `Italiano`, con temas Oscuro y Claro instantáneos.
+* **Seguridad y soporte Termux + Termux-X11:** Configuración atómica (`~/.config/opendesk/config.json`) con permisos estrictos (`0700`/`0600`), hilos sincronizados (`RLock`) e instalador multi-entorno (`install.sh`).
 
 ---
 
 ## Capturas / Screenshots
 
-### 1. Interfaz Principal: Tema Oscuro y Tema Claro / Main UI: Dark & Light Themes
+### 1. Interfaz Principal (Alpha-v0.3): Español, English y Modo Claro / Main UI
 
-| Tema Oscuro / Dark Theme | Tema Claro / Light Theme |
+| Español (Conectado) | English (Connected) | Tema Claro / Light Theme |
+| :---: | :---: | :---: |
+| ![Modo Oscuro](assets/modo-oscuro.png) | ![Connected English](assets/connected-english.png) | ![Modo Claro](assets/modo-claro.png) |
+
+| Estado Desconectado (ES) | Disconnected State (EN) |
 | :---: | :---: |
-| ![Modo Oscuro](assets/modo-oscuro.png) | ![Modo Claro](assets/modo-claro.png) |
-
+| ![Desconectado ES](assets/desconectado-es.png) | ![Disconnected EN](assets/disconnected-en.png) |
 ### 2. Escritorio Virtual y Cloud Gaming / Virtual Desktop & Cloud Gaming
 
 | Escritorio Virtual / Virtual Desktop | GeForce NOW / OpenNOW |

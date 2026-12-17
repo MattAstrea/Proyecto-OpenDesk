@@ -1,87 +1,38 @@
-#!/bin/bash
-set -euo pipefail
-
-echo "=================================================="
-echo "   Instalador de Proyecto OpenDesk Alfa v1.0       "
-echo "=================================================="
-
+#!/usr/bin/env bash
+set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP_SHARE="$HOME/.local/share/opendesk"
-INSTALL_DIR="$HOME/.local/bin"
-TARGET_BIN="$INSTALL_DIR/opendesk"
-
-if [ ! -f "$SCRIPT_DIR/opendesk.py" ] || [ ! -d "$SCRIPT_DIR/lang" ]; then
-    echo "Error: No se encontró opendesk.py o la carpeta lang/ en $SCRIPT_DIR."
-    exit 1
+APP_SRC="$SCRIPT_DIR/opendesk.py"
+[ -f "$SCRIPT_DIR/opendesk_test.py" ] && APP_SRC="$SCRIPT_DIR/opendesk_test.py"
+echo "=== Instalador de Proyecto OpenDesk ==="
+if [ -n "$TERMUX_VERSION" ] || [[ "$PREFIX" == *"com.termux"* ]]; then
+    PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+    pkg update -y && pkg install -y x11-repo
+    pkg install -y python python-tkinter android-tools scrcpy
+    mkdir -p "$PREFIX/bin" "$PREFIX/share/opendesk"
+    cp "$APP_SRC" "$PREFIX/share/opendesk/opendesk.py"
+    [ -d "$SCRIPT_DIR/lang" ] && cp -r "$SCRIPT_DIR/lang" "$PREFIX/share/opendesk/"
+    chmod +x "$PREFIX/share/opendesk/opendesk.py"
+    printf '#!/data/data/com.termux/files/usr/bin/bash\nexport DISPLAY="${DISPLAY:-:0}"\nexec python3 "%s/share/opendesk/opendesk.py" "$@"\n' "$PREFIX" > "$PREFIX/bin/opendesk"
+    chmod +x "$PREFIX/bin/opendesk"
+    [ -d "$PREFIX/share/applications" ] && printf '[Desktop Entry]\nName=Proyecto OpenDesk\nExec=%s/bin/opendesk\nIcon=phone\nTerminal=false\nType=Application\nCategories=Utility;System;\n' "$PREFIX" > "$PREFIX/share/applications/opendesk.desktop"
+    echo "[✓] Instalado en Termux."
+    exit 0
 fi
-
-echo "[1/4] Verificando dependencias del sistema (Python 3 + Tkinter + ADB)..."
-FALTA_TK=false
-python3 -c "import tkinter" >/dev/null 2>&1 || FALTA_TK=true
-FALTA_ADB=false
-command -v adb >/dev/null 2>&1 || FALTA_ADB=true
-
-if [ "$FALTA_TK" = true ] || [ "$FALTA_ADB" = true ]; then
-    echo "Instalando paquetes necesarios..."
-    if command -v apt-get >/dev/null 2>&1; then
-        sudo apt-get update && sudo apt-get install -y python3 python3-tk adb xdg-user-dirs
-    elif command -v pacman >/dev/null 2>&1; then
-        sudo pacman -Sy --noconfirm python tk android-tools xdg-user-dirs
-    elif command -v dnf >/dev/null 2>&1; then
-        sudo dnf install -y python3 python3-tkinter android-tools xdg-user-dirs
-    else
-        echo "Por favor instala manualmente: python3, python3-tk, adb y scrcpy (v3.0+)."
-        exit 1
-    fi
+if command -v apt-get >/dev/null 2>&1; then
+    PKGS="python3 python3-tk adb"
+    command -v scrcpy >/dev/null 2>&1 || PKGS="$PKGS scrcpy"
+    sudo apt-get update && sudo apt-get install -y $PKGS
+elif command -v pacman >/dev/null 2>&1; then
+    sudo pacman -Sy --needed --noconfirm python tk android-tools scrcpy
+elif command -v dnf >/dev/null 2>&1; then
+    sudo dnf install -y python3 python3-tkinter android-tools scrcpy
 fi
-
-echo "[2/4] Verificando scrcpy..."
-if ! command -v scrcpy >/dev/null 2>&1; then
-    echo "AVISO: No tienes 'scrcpy' instalado."
-    echo "Para usar el modo Escritorio Virtual necesitas scrcpy 3.0 o superior."
-else
-    VER=$(scrcpy --version 2>/dev/null | head -n 1)
-    echo "Detectado: $VER"
-fi
-
-echo "[3/4] Instalando Proyecto OpenDesk en $APP_SHARE..."
-rm -rf "$APP_SHARE"
-mkdir -p "$APP_SHARE" "$INSTALL_DIR"
-cp "$SCRIPT_DIR/opendesk.py" "$APP_SHARE/opendesk.py"
-cp -r "$SCRIPT_DIR/lang" "$APP_SHARE/lang"
-chmod +x "$APP_SHARE/opendesk.py"
-
-cat << RUNNER > "$TARGET_BIN"
-#!/bin/bash
-exec python3 "$APP_SHARE/opendesk.py" "\$@"
-RUNNER
-chmod +x "$TARGET_BIN"
-
-if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
-fi
-
-echo "[4/4] Creando lanzador en el menú de aplicaciones..."
+sudo mkdir -p /usr/local/share/opendesk
+sudo cp "$APP_SRC" /usr/local/share/opendesk/opendesk.py
+[ -d "$SCRIPT_DIR/lang" ] && sudo cp -r "$SCRIPT_DIR/lang" /usr/local/share/opendesk/
+sudo chmod +x /usr/local/share/opendesk/opendesk.py
+sudo bash -c 'printf "#!/usr/bin/env bash\nexec python3 /usr/local/share/opendesk/opendesk.py \"\$@\"\n" > /usr/local/bin/opendesk'
+sudo chmod +x /usr/local/bin/opendesk
 mkdir -p "$HOME/.local/share/applications"
-cat << DESK > "$HOME/.local/share/applications/opendesk.desktop"
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Proyecto OpenDesk
-Comment=Modo Escritorio y Espejo Fluido para Android (basado en scrcpy)
-Exec=$TARGET_BIN
-Icon=computer
-Terminal=false
-Categories=Utility;System;
-DESK
-
-DESKTOP_DIR=$(xdg-user-dir DESKTOP 2>/dev/null || echo "")
-if [ -n "$DESKTOP_DIR" ] && [ -d "$DESKTOP_DIR" ]; then
-    cp "$HOME/.local/share/applications/opendesk.desktop" "$DESKTOP_DIR/OpenDesk.desktop"
-    chmod +x "$DESKTOP_DIR/OpenDesk.desktop"
-fi
-
-echo "=================================================="
-echo " ¡Instalación completada con éxito!"
-echo " Ejecuta 'opendesk' en terminal o desde tu menú."
-echo "=================================================="
+printf '[Desktop Entry]\nName=Proyecto OpenDesk\nExec=/usr/local/bin/opendesk\nIcon=phone\nTerminal=false\nType=Application\nCategories=Utility;System;\n' > "$HOME/.local/share/applications/opendesk.desktop"
+echo "[✓] Instalación completada."
