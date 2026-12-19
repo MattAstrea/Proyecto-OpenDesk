@@ -1,5 +1,5 @@
-import copy
 #!/usr/bin/env python3
+import copy
 import json, os, queue, re, select, subprocess, tempfile, threading, time
 import tkinter as tk
 from tkinter import ttk
@@ -518,6 +518,7 @@ class OpenDeskApp(tk.Tk):
         self.ent_res_cust.pack_forget()
         self.om_res.pack(side="left")
         self.var_res.set(val)
+        self._rebuild_res_menu()
         self.on_adv()
 
     def on_custom_res_done(self):
@@ -529,12 +530,21 @@ class OpenDeskApp(tk.Tk):
                 self.var_res.set(f"{w}x{h}")
                 self.ent_res_cust.pack_forget()
                 self.om_res.pack(side="left")
+                self._rebuild_res_menu()
                 self.on_adv()
                 return
         self.show_msg(v3["M_RES_BAD"], "#c0392b", 4)
 
     def _auto_select_profile(self):
         v3 = I18N_V3.get(self.cfg["LANG_CODE"], I18N_V3["es"])
+        if self.cfg.get("PERF_MODE") == "custom":
+            if getattr(self, "dev_id", ""):
+                self._save_dev_custom_profile()
+                self.save_config()
+            self._rebuild_perf_menu()
+            self._rebuild_res_menu()
+            self.show_msg(v3["M_PROF_SAVED"], "#1e8449", 4)
+            return
         if self.cfg.get("PERF_MODE") == "custom":
             if getattr(self, "dev_id", ""): self._save_dev_custom_profile()
             self._rebuild_perf_menu()
@@ -647,7 +657,7 @@ class OpenDeskApp(tk.Tk):
         f_res = ttk.Frame(self.t2); f_res.grid(row=0, column=1, sticky="w", pady=5, padx=(0, 10))
         self.var_res = tk.StringVar(value=self.cfg["SAVED_RES"])
         self.var_res_lbl = tk.StringVar(value=self.cfg["SAVED_RES"])
-        self.om_res = self.make_opt(f_res, self.var_res_lbl, [self.cfg["SAVED_RES"]], 13, self._rebuild_res_menu)
+        self.om_res = self.make_opt(f_res, self.var_res_lbl, [self.cfg["SAVED_RES"]], 13)
         self.om_res.pack(side="left")
         self.ent_res_cust = tk.Entry(f_res, textvariable=self.var_res, width=9, font=("Sans", 8), relief="flat", bd=2)
         self.ent_res_cust.bind("<Return>", lambda _e: self.on_custom_res_done())
@@ -1123,7 +1133,7 @@ class OpenDeskApp(tk.Tk):
                 _, out, err = run_cmd(["adb", "pair", f"{ip}:{pp}", pc], 6)
                 low = (out + " " + err).lower()
                 if "unknown command" in low or "android debug bridge version" in low or "usage:" in low:
-                    self._safe_after(lambda: self.show_msg(I18N_V3.get(self.cfg["LANG_CODE"], I18N_V3["es"])["M_ADB_OLD"], "#d35400", 6))
+                    self._safe_after(0, lambda: self.show_msg(I18N_V3.get(self.cfg["LANG_CODE"], I18N_V3["es"])["M_ADB_OLD"], "#d35400", 6))
                 elif "paired" in (out + " " + err).lower():
                     self._safe_after(0, lambda: (self.var_pair_code.set(""), self.ent_wifi_port.focus_set()))
                     self.show_msg(I18N_V3.get(self.cfg["LANG_CODE"], I18N_V3["es"])["M_PAIRED"], "#1e8449", 7)
